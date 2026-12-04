@@ -1,39 +1,50 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1f44">
 <title>P.G.M.M</title>
 <style>
-:root{--b:#1e88c8;--l:#e8f5fd;--d:#0b3d5c}
+:root{--n:#0a1f44;--n2:#16397a;--g:#c9a227;--gl:#f3e3a1;--i:#fffdf7}
 *{box-sizing:border-box}
-body{margin:0;font:15px system-ui,sans-serif;color:var(--d);background:#fff}
-header{background:linear-gradient(#bfe6fb,#fff);text-align:center;padding:10px}
-header img{max-height:64px;margin:2px}
-h1{font-size:18px;margin:4px 0}h2{font-size:16px;margin:16px 0 6px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--l)}
+html,body{overflow-x:hidden;max-width:100%}
+img,input,select,button{max-width:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,sans-serif;color:var(--n);background:var(--i)}
+h2,h3{font-family:Georgia,serif;color:var(--n)}
+h2{font-size:19px;margin:18px 0 8px;border-bottom:2px solid var(--g);padding-bottom:4px;display:inline-block}
+.c{text-align:center}
+.hero{position:relative;margin-bottom:54px;background:var(--n)}
+.ban{width:100%;display:block;border-radius:0 0 24px 24px;box-shadow:0 10px 26px rgba(10,31,68,.4)}
+.logo{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);width:98px;height:98px;border-radius:50%;border:3px solid var(--g);background:var(--n);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:var(--n)}
+nav button{width:auto;white-space:nowrap;background:transparent;color:var(--gl);border:1px solid var(--g);padding:8px 14px;margin:0;font-weight:500}
+nav button.on{background:var(--g);color:var(--n);font-weight:700}
 main{padding:12px;max-width:760px;margin:auto}
-input,select,button{width:100%;padding:10px;margin:4px 0;border:1px solid #9cc9e6;border-radius:8px;font:inherit}
-button{background:var(--b);color:#fff;border:0}
-nav button{width:auto;white-space:nowrap;background:#fff;color:var(--b);border:1px solid var(--b)}
-nav button.on{background:var(--b);color:#fff}
-.card{background:var(--l);border-radius:10px;padding:10px;margin:8px 0}
-.t{overflow-x:auto}table{border-collapse:collapse;width:100%}
-td,th{border:1px solid #b9dcf2;padding:5px;text-align:left;font-size:13px}
-th{background:var(--l)}
-button.s{width:auto;padding:4px 10px;margin:0}
+input,select{width:100%;padding:12px;margin:5px 0;border:1px solid #c7d6e6;border-radius:10px;font:inherit;background:#fff;color:var(--n)}
+button{width:100%;padding:12px;margin:5px 0;border:0;border-radius:10px;font:inherit;font-weight:600;background:linear-gradient(135deg,var(--n),var(--n2));color:#fff}
+button.s{width:auto;padding:6px 12px;margin:2px;font-size:13px}
+.sb{display:flex;flex-wrap:wrap;gap:4px}
+.card{background:#fff;border-left:4px solid var(--g);border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 2px 10px rgba(10,31,68,.12)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{background:linear-gradient(160deg,var(--n),var(--n2));color:var(--gl);border:2px solid var(--g);border-radius:18px;padding:24px 8px;text-align:center;font:700 18px Georgia,serif;box-shadow:0 6px 16px rgba(10,31,68,.3)}
+.tile span{display:block;font-size:36px;margin-bottom:6px}
+a{color:var(--n2)}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border:1px solid #dbe5f0;padding:6px;text-align:left;font-size:13px}
+th{background:var(--n);color:var(--gl)}
 #pb{display:none}
 @media print{body.pb>*:not(#pb){display:none}body.pb #pb{display:block}
 @page{size:A4;margin:6mm}
 .bill{height:140mm;border:2px solid #000;padding:8mm;margin-bottom:6mm;page-break-inside:avoid;color:#000}}
 </style></head>
 <body>
-<header>
-<img src="IMG_3837.png" alt="P.G.M.M logo" style="max-height:72px;border-radius:50%" onerror="this.remove()">
-<img src="IMG_3838.jpeg" alt="Pransagar Girl's Model Mission (H.S)" style="max-height:none;width:100%;max-width:760px;border-radius:10px;display:block;margin:6px auto 0" onerror="this.remove()">
-</header>
+<div class="hero">
+<img class="ban" src="IMG_3838.jpeg" alt="Pransagar Girl's Model Mission (H.S)" onerror="this.remove()">
+<img class="logo" src="IMG_3837.png" alt="P.G.M.M logo" onerror="this.remove()">
+</div>
 <nav id="nav"></nav><main id="m"></main><div id="pb"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const SB_URL='https://wovpfkqxpqwfyeqqyqoe.supabase.co',SB_KEY='sb_publishable_ME-SIM7o1kxIfPNLUi90zA_InF02APy';
+const SB_URL='https://wovpfkqxpqwfyeqqyqoe.supabase.co',SB_KEY='PASTE_PUBLISHABLE_KEY_HERE';
 const S=supabase.createClient(SB_URL,SB_KEY);
 const $=i=>document.getElementById(i);
 const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -44,17 +55,24 @@ const T=(h,r)=>'<div class="t"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+
 const Q=async p=>{const r=await p;if(r.error){alert(r.error.message);return null}return r.data||[]};
 const today=()=>new Date().toISOString().slice(0,10);
 const SCH="Pransagar Girl's Model Mission (H.S)";
-const tabs={admin:['Home','Students','Teachers','Fees','Result','Routine','Logins'],teacher:['Home','Profile','Students','Result'],student:['Home','Profile','Fees','Result']};
-let me=null,tab='Home',LP='',SL=[],FS=null,FR=[];
+const tabs={admin:['Home','Students','Teachers','Fees','Result','Routine','Logins'],teacher:['Home','Details','Salary','Attendance','Result','Students'],student:['Home','Details','Guardian','Fees','Result']};
+let me=null,tab='Home',want='',LP='',SL=[],TL=[],FS=null,FR=[];
 const P={};
 window.onafterprint=()=>document.body.classList.remove('pb');
 function printBox(h){$('pb').innerHTML=h;document.body.classList.add('pb');window.print()}
 
-function login(){$('nav').innerHTML='';$('m').innerHTML='<h2>Sign in</h2>'+I('em','Email','email')+I('pw','Password','password')+B('Sign in','signIn()')}
-async function signIn(){const r=await S.auth.signInWithPassword({email:V('em').toLowerCase(),password:$('pw').value});if(r.error)return alert(r.error.message);init()}
+/* HOME PAGE (before sign in): Student and Teacher */
+function home(){
+ $('nav').innerHTML='';
+ $('m').innerHTML='<h2 class="c" style="display:block;border:0">Welcome</h2><div class="tiles"><div class="tile" onclick="want=\'student\';loginForm()"><span>🎓</span>Student</div><div class="tile" onclick="want=\'teacher\';loginForm()"><span>👩‍🏫</span>Teacher</div></div><p class="c"><a href="#" onclick="want=\'admin\';loginForm();return false">Admin sign in</a></p>'}
+function loginForm(){
+ $('m').innerHTML=`<h2 class="c" style="display:block;border:0">${want[0].toUpperCase()+want.slice(1)} sign in</h2>`+I('em','Email','email')+I('pw','Password','password')+B('Sign in','signIn()')+'<p class="c"><a href="#" onclick="home();return false">&larr; Back</a></p>'}
+async function signIn(){
+ const r=await S.auth.signInWithPassword({email:V('em').toLowerCase(),password:$('pw').value});
+ if(r.error)return alert(r.error.message);init()}
 async function init(){
  const{data:{session}}=await S.auth.getSession();
- if(!session){me=null;return login()}
+ if(!session){me=null;return home()}
  const em=session.user.email.toLowerCase();me=null;
  const a=await Q(S.from('admins').select('email,is_main'));
  const ad=(a||[]).find(x=>x.email.toLowerCase()==em);
@@ -64,14 +82,15 @@ async function init(){
   if(t&&t[0])me={role:'teacher',row:t[0]};
   else{const u=await Q(S.from('students').select('*').eq('email',em));if(u&&u[0])me={role:'student',row:u[0]}}
  }
- if(!me){alert('This account is not linked to any admin, teacher or student record.');await S.auth.signOut();return login()}
- tab='Home';show()}
+ if(!me){alert('This account is not linked to any admin, teacher or student record.');await S.auth.signOut();return home()}
+ if(want&&want!=me.role)alert('This is a '+me.role+' account. Opening the '+me.role+' area.');
+ want='';tab='Home';show()}
 function show(){
  document.body.classList.remove('pb');
  $('nav').innerHTML=tabs[me.role].map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';show()">${t}</button>`).join('')+'<button onclick="S.auth.signOut().then(init)">Sign out</button>';
  (P[me.role+tab]||P[tab])()}
 
-/* HOME: routines and annual result sheet */
+/* HOME after sign in: routines and annual result sheet */
 P.Home=async()=>{
  const r=await Q(S.from('routines').select('*').order('created_at',{ascending:false}))||[];
  $('m').innerHTML='<h2>Routines</h2>'+(r.map(x=>`<div class="card">${E(x.kind)}: <a href="${S.storage.from('routines').getPublicUrl(x.path).data.publicUrl}" target="_blank">${E(x.title)}</a></div>`).join('')||'<p>No routine yet.</p>')+'<h2>Annual result sheet</h2>'+I('ac','Class')+I('ae','Exam name')+B('Generate','annual()')+'<div id="ao"></div>'};
@@ -85,16 +104,39 @@ async function annual(){
  LP=`<h3 style="text-align:center">${SCH}</h3><p style="text-align:center">P.G.M.M | Estd. 2024 | Class ${E(c)} | ${E(e)} | Annual result</p>`+T(['Rank','Name','Roll','Total','Out of','%'],rows.map((x,i)=>[i+1,E(nm[x.id]?.name||x.id),E(nm[x.id]?.roll||''),x.g,x.f,x.p.toFixed(1)]));
  $('ao').innerHTML=LP+B('Print / Save PDF','printBox(LP)')}
 
+/* STUDENT sections: details, guardian, fees, result */
+const SEC={
+ Details:async r=>`<div class="card"><b>${E(r.name)}</b><br>ID: ${E(r.id)} | Class ${E(r.class)} | Roll ${E(r.roll)}<br>Address: ${E(r.address)}<br>Phone: ${E(r.phone)}</div>`,
+ Guardian:async r=>{const g=(await Q(S.from('guardians').select('*').eq('student_id',r.id)))?.[0]||{};return `<div class="card"><b>${E(g.name)}</b><br>Phone: ${E(g.phone)}<br>Address: ${E(g.address)}</div>`},
+ Fees:async r=>{const f=await Q(S.from('fees').select('*').eq('student_id',r.id).order('month'))||[];return T(['Month','Due','Paid','Balance','Receipt'],f.map(x=>[E(x.month),x.amount_due,x.received,x.amount_due-x.received,E(x.receipt_no)]))},
+ Result:async r=>{const f=await Q(S.from('results').select('*').eq('student_id',r.id).order('exam'))||[];return T(['Exam','Subject','Marks','Out of'],f.map(x=>[E(x.exam),E(x.subject),x.marks,x.full_marks]))}
+};
+/* TEACHER sections: details, salary, attendance */
+const TEC={
+ Details:async r=>{const c=await Q(S.from('teacher_subjects').select('*').eq('teacher_id',r.id))||[];return `<div class="card"><b>${E(r.name)}</b><br>ID: ${E(r.id)} | Phone: ${E(r.phone)}</div><h2>Subjects</h2>`+T(['Class','Subject'],c.map(x=>[E(x.class),E(x.subject)]))},
+ Salary:async r=>{const a=await Q(S.from('salaries').select('*').eq('teacher_id',r.id).order('month'))||[];return `<div class="card">Monthly salary: ${r.monthly_salary}</div>`+T(['Month','Amount','Paid on'],a.map(x=>[E(x.month),x.amount,E(x.paid_on)]))},
+ Attendance:async r=>{const b=await Q(S.from('teacher_attendance').select('*').eq('teacher_id',r.id).order('att_date',{ascending:false}).limit(31))||[];return T(['Date','Status'],b.map(x=>[E(x.att_date),E(x.status)]))}
+};
+async function sec(map,s,r,t){$(t).innerHTML='Loading...';$(t).innerHTML=await map[s](r)}
+['Details','Guardian','Fees','Result'].forEach(s=>P['student'+s]=()=>sec(SEC,s,me.row,'m'));
+['Details','Salary','Attendance'].forEach(s=>P['teacher'+s]=()=>sec(TEC,s,me.row,'m'));
+P.teacherStudents=async()=>{
+ const s=await Q(S.from('students').select('id,name,class,roll').order('class').order('roll'))||[];
+ $('m').innerHTML='<h2>Students</h2>'+T(['ID','Name','Class','Roll'],s.map(x=>[E(x.id),E(x.name),E(x.class),E(x.roll)]))};
+
 /* ADMIN: students */
 P.adminStudents=async()=>{
  SL=await Q(S.from('students').select('*').order('class').order('roll'))||[];
- $('m').innerHTML='<h2>Student</h2>'+I('si','Student ID (blank = new)')+I('sn','Name')+I('se','Login email','email')+I('sc','Class')+I('sr','Roll')+I('sa','Address')+I('sp','Phone')+I('sf','Monthly fee','number')+'<h2>Guardian</h2>'+I('gn','Guardian name')+I('gp','Guardian phone')+I('ga','Guardian address')+B('Save student','saveStu()')+'<h2>All students</h2>'+I('sq','Search name / ID / class')+'<div id="sl"></div>';
+ $('m').innerHTML='<h2>Find student</h2>'+I('sq','Search by student ID, name or class')+'<div id="sl"></div><h2>Add / edit student</h2>'+I('si','Student ID (blank = new)')+I('sn','Name')+I('se','Login email','email')+I('sc','Class')+I('sr','Roll')+I('sa','Address')+I('sp','Phone')+I('sf','Monthly fee','number')+'<h2>Guardian</h2>'+I('gn','Guardian name')+I('gp','Guardian phone')+I('ga','Guardian address')+B('Save student','saveStu()');
  $('sq').oninput=listStu;listStu()};
-function listStu(){const q=V('sq').toLowerCase();$('sl').innerHTML=T(['ID','Name','Class','Roll',''],SL.filter(x=>(x.id+x.name+x.class).toLowerCase().includes(q)).map(x=>[E(x.id),E(x.name),E(x.class),E(x.roll),`<button class="s" onclick="editStu('${E(x.id)}')">Edit</button>`]))}
+function listStu(){const q=V('sq').toLowerCase();$('sl').innerHTML=T(['ID','Name','Class',''],SL.filter(x=>(x.id+x.name+x.class).toLowerCase().includes(q)).map(x=>[E(x.id),E(x.name),E(x.class),`<button class="s" onclick="openStu('${E(x.id)}')">Open</button><button class="s" onclick="editStu('${E(x.id)}')">Edit</button>`]))}
+function openStu(id){
+ $('m').innerHTML='<div class="sb">'+['Details','Guardian','Fees','Result'].map(s=>`<button class="s" onclick="sec(SEC,'${s}',SL.find(x=>x.id=='${id}'),'sc')">${s}</button>`).join('')+'</div><div id="sc"></div>'+B('Back','P.adminStudents()');
+ sec(SEC,'Details',SL.find(x=>x.id==id),'sc')}
 async function editStu(id){
  const x=SL.find(y=>y.id==id),g=(await Q(S.from('guardians').select('*').eq('student_id',id)))?.[0]||{};
  const f={si:x.id,sn:x.name,se:x.email,sc:x.class,sr:x.roll,sa:x.address,sp:x.phone,sf:x.monthly_fee,gn:g.name,gp:g.phone,ga:g.address};
- for(const k in f)$(k).value=f[k]??'';scrollTo(0,0)}
+ for(const k in f)$(k).value=f[k]??'';$('si').scrollIntoView()}
 async function saveStu(){
  const id=V('si')||'S'+Date.now().toString(36).slice(-6).toUpperCase();
  const s=await Q(S.from('students').upsert({id,name:V('sn'),email:V('se').toLowerCase()||null,class:V('sc'),roll:V('sr'),address:V('sa'),phone:V('sp'),monthly_fee:N('sf')}));
@@ -104,12 +146,17 @@ async function saveStu(){
 
 /* ADMIN: teachers */
 P.adminTeachers=async()=>{
- const t=await Q(S.from('teachers').select('*').order('name'))||[];
- $('m').innerHTML='<h2>Teacher</h2>'+I('ti','Teacher ID (blank = new)')+I('tn','Name')+I('te','Login email','email')+I('tp','Phone')+I('tf','Monthly salary','number')+B('Save teacher','saveTea()')
+ TL=await Q(S.from('teachers').select('*').order('name'))||[];
+ $('m').innerHTML='<h2>Find teacher</h2>'+I('tq','Search by teacher ID or name')+'<div id="tl"></div><h2>Add / edit teacher</h2>'+I('ti','Teacher ID (blank = new)')+I('tn','Name')+I('te','Login email','email')+I('tp','Phone')+I('tf','Monthly salary','number')+B('Save teacher','saveTea()')
  +'<h2>Assign subject</h2>'+I('ai','Teacher ID')+I('ac','Class')+I('as','Subject')+B('Assign subject','assign()')
  +'<h2>Pay salary</h2>'+I('yi','Teacher ID')+I('ym','Month (e.g. 2026-12)')+I('ya','Amount','number')+B('Record payment','paySal()')
- +'<h2>Teacher attendance</h2>'+I('di','Teacher ID')+I('dd','Date','date')+'<select id="ds"><option>Present</option><option>Absent</option></select>'+B('Save teacher attendance','saveAtt()')
- +'<h2>All teachers</h2>'+T(['ID','Name','Phone','Salary'],t.map(x=>[E(x.id),E(x.name),E(x.phone),x.monthly_salary]))};
+ +'<h2>Teacher attendance</h2>'+I('di','Teacher ID')+I('dd','Date','date')+'<select id="ds"><option>Present</option><option>Absent</option></select>'+B('Save teacher attendance','saveAtt()');
+ $('tq').oninput=listTea;listTea()};
+function listTea(){const q=V('tq').toLowerCase();$('tl').innerHTML=T(['ID','Name',''],TL.filter(x=>(x.id+x.name).toLowerCase().includes(q)).map(x=>[E(x.id),E(x.name),`<button class="s" onclick="openTea('${E(x.id)}')">Open</button><button class="s" onclick="editTea('${E(x.id)}')">Edit</button>`]))}
+function openTea(id){
+ $('m').innerHTML='<div class="sb">'+['Details','Salary','Attendance'].map(s=>`<button class="s" onclick="sec(TEC,'${s}',TL.find(x=>x.id=='${id}'),'sc')">${s}</button>`).join('')+'</div><div id="sc"></div>'+B('Back','P.adminTeachers()');
+ sec(TEC,'Details',TL.find(x=>x.id==id),'sc')}
+function editTea(id){const x=TL.find(y=>y.id==id),f={ti:x.id,tn:x.name,te:x.email,tp:x.phone,tf:x.monthly_salary};for(const k in f)$(k).value=f[k]??'';$('ti').scrollIntoView()}
 async function saveTea(){
  const id=V('ti')||'T'+Date.now().toString(36).slice(-6).toUpperCase();
  const r=await Q(S.from('teachers').upsert({id,name:V('tn'),email:V('te').toLowerCase()||null,phone:V('tp'),monthly_salary:N('tf')}));
@@ -170,26 +217,6 @@ async function mkLogin(){
  const r=await S.rpc('create_login',{p_email:V('le'),p_password:V('lp'),p_role:$('lr').value});
  if(r.error)return alert('Error: '+r.error.message);
  alert('Login created');$('le').value=$('lp').value=''}
-
-/* TEACHER views */
-P.teacherProfile=async()=>{
- const t=me.row,id=t.id;
- const[a,b,c]=await Promise.all([Q(S.from('salaries').select('*').eq('teacher_id',id).order('month')),Q(S.from('teacher_attendance').select('*').eq('teacher_id',id).order('att_date',{ascending:false}).limit(31)),Q(S.from('teacher_subjects').select('*').eq('teacher_id',id))]);
- $('m').innerHTML=`<div class="card"><b>${E(t.name)}</b><br>ID: ${E(t.id)} | Phone: ${E(t.phone)} | Monthly salary: ${t.monthly_salary}</div><h2>My subjects</h2>`+T(['Class','Subject'],(c||[]).map(x=>[E(x.class),E(x.subject)]))+'<h2>Salary paid</h2>'+T(['Month','Amount','Paid on'],(a||[]).map(x=>[E(x.month),x.amount,E(x.paid_on)]))+'<h2>Attendance</h2>'+T(['Date','Status'],(b||[]).map(x=>[E(x.att_date),E(x.status)]))};
-P.teacherStudents=async()=>{
- const s=await Q(S.from('students').select('id,name,class,roll').order('class').order('roll'))||[];
- $('m').innerHTML='<h2>Students</h2>'+T(['ID','Name','Class','Roll'],s.map(x=>[E(x.id),E(x.name),E(x.class),E(x.roll)]))};
-
-/* STUDENT views */
-P.studentProfile=async()=>{
- const s=me.row,g=(await Q(S.from('guardians').select('*').eq('student_id',s.id)))?.[0]||{};
- $('m').innerHTML=`<div class="card"><b>${E(s.name)}</b><br>ID: ${E(s.id)} | Class ${E(s.class)} | Roll ${E(s.roll)}<br>Address: ${E(s.address)}<br>Phone: ${E(s.phone)}</div><h2>Guardian</h2><div class="card">${E(g.name)}<br>Phone: ${E(g.phone)}<br>Address: ${E(g.address)}</div>`};
-P.studentFees=async()=>{
- const r=await Q(S.from('fees').select('*').eq('student_id',me.row.id).order('month'))||[];
- $('m').innerHTML='<h2>My fees</h2>'+T(['Month','Due','Paid','Balance','Receipt'],r.map(x=>[E(x.month),x.amount_due,x.received,x.amount_due-x.received,E(x.receipt_no)]))};
-P.studentResult=async()=>{
- const r=await Q(S.from('results').select('*').eq('student_id',me.row.id).order('exam'))||[];
- $('m').innerHTML='<h2>My results</h2>'+T(['Exam','Subject','Marks','Out of'],r.map(x=>[E(x.exam),E(x.subject),x.marks,x.full_marks]))};
 
 init();
 </script>
