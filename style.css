@@ -1,0 +1,58 @@
+/* style.css - colours, fonts and layout. Change colours in :root. */
+:root{--img-banner:url(IMG_3838.jpeg);--n:#0a1f44;--n2:#16397a;--g:#c9a227;--gl:#f3e3a1;--i:#fffdf7}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+img,input,select,button{max-width:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,sans-serif;color:var(--n);background:var(--i)}
+h2,h3{font-family:Georgia,serif;color:var(--n)}
+h2{font-size:19px;margin:18px 0 8px;border-bottom:2px solid var(--g);padding-bottom:4px;display:inline-block}
+.c{text-align:center}
+.hero{position:relative;text-align:center;color:#fff;padding:14px 12px 16px;background:linear-gradient(rgba(10,31,68,.8),rgba(10,31,68,.9)),var(--img-banner) center/cover no-repeat,var(--n)}
+.logo{display:block;width:60px;height:60px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--g);background:var(--n)}
+.hero h1{font:700 16px Georgia,serif;margin:2px 0;color:#fff}
+.hero p{margin:0;color:var(--gl);font-size:12px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:var(--n)}
+nav button{width:auto;white-space:nowrap;background:transparent;color:var(--gl);border:1px solid var(--g);padding:8px 14px;margin:0;font-weight:500}
+nav button.on{background:var(--g);color:var(--n);font-weight:700}
+main{padding:12px;max-width:760px;margin:auto}
+input,select{width:100%;padding:12px;margin:5px 0;border:1px solid #c7d6e6;border-radius:10px;font:inherit;background:#fff;color:var(--n)}
+button{width:100%;padding:12px;margin:5px 0;border:0;border-radius:10px;font:inherit;font-weight:600;background:linear-gradient(135deg,var(--n),var(--n2));color:#fff}
+button.s{width:auto;padding:6px 12px;margin:2px;font-size:13px}
+.sb{display:flex;flex-wrap:wrap;gap:4px}
+.card{background:#fff;border-left:4px solid var(--g);border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 2px 10px rgba(10,31,68,.12)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{background:linear-gradient(160deg,var(--n),var(--n2));color:var(--gl);border:2px solid var(--g);border-radius:18px;padding:24px 8px;text-align:center;font:700 18px Georgia,serif;box-shadow:0 6px 16px rgba(10,31,68,.3)}
+.tile span{display:block;font-size:36px;margin-bottom:6px}
+a{color:var(--n2)}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border:1px solid #dbe5f0;padding:6px;text-align:left;font-size:13px}
+th{background:var(--n);color:var(--gl)}
+body.lo{background:#eef4fc}
+.lo .hero{padding:30px 12px 70px;border-radius:0 0 26px 26px}
+.lo .logo{width:92px;height:92px;border-width:3px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.lo .hero h1{font-size:21px;margin:8px 0 4px}
+.lo .hero p{font-size:13px}
+.lo nav{display:none}
+.lo main{padding:0 16px;margin:-46px auto 0;position:relative;z-index:2}
+.lcard{background:#fff;border-radius:22px;padding:6px 22px 18px;box-shadow:0 8px 24px rgba(10,31,68,.18);max-width:420px;margin:0 auto}
+.lcard input{border:1.5px solid #c9d8ee;border-radius:14px;padding:14px}
+#pb{display:none}
+@media print{body.pb>*:not(#pb){display:none}body.pb #pb{display:block}
+@page{size:A4;margin:6mm}
+body.pb{background:#fff}
+.bill{background:#fff;position:relative;height:138mm;border:2.5px double #0a1f44;outline:1px solid #c9a227;outline-offset:-6px;padding:6mm 9mm;color:#0a1f44;overflow:hidden;font-family:Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bh{display:flex;gap:10px;align-items:center;border-bottom:2px solid #c9a227;padding-bottom:5px}
+.bh img{width:23mm;height:23mm;border-radius:50%}
+.bn{font:700 17px Georgia,serif}
+.bs{font:10.5px system-ui,sans-serif;color:#333;line-height:1.35}
+.bt{text-align:center;font:700 15px Georgia,serif;letter-spacing:2px;margin:6px 0 3px}
+.bt span{display:block;font:11px system-ui,sans-serif;letter-spacing:0;color:#8a6d00}
+.bm{display:flex;justify-content:space-between;font:12px system-ui,sans-serif;margin:3px 0}
+.btb{width:100%;border-collapse:collapse;font:12.5px system-ui,sans-serif}
+.btb td{border:1px solid #b8a45a;padding:6px 8px;font-size:13.5px}
+.btb td:first-child{width:42%;font-weight:600;background:#faf3d8}
+.ba{margin-top:7px;padding:5px 8px;border:1.5px solid #c9a227;font:700 14px system-ui,sans-serif;text-align:center}
+.ba small{display:block;font:italic 11px system-ui,sans-serif;font-weight:400}
+.bf{display:flex;justify-content:space-between;margin-top:15mm;font:11px system-ui,sans-serif}
+.bf span{border-top:1px solid #333;padding-top:3px;min-width:42mm;text-align:center}
+.cut{border-top:1.5px dashed #888;margin:2mm 0}}
