@@ -3,7 +3,7 @@
    project or replace pictures. Keep the quotes. */
 
 // 1) Supabase: Project Settings > Data API (URL) and API Keys (publishable key)
-const SB_URL='https://wovpfkqxpqwfyeqqyqoe.supabase.co',SB_KEY='PASTE_PUBLISHABLE_KEY_HERE';
+const SB_URL='https://wovpfkqxpqwfyeqqyqoe.supabase.co',SB_KEY='sb_publishable_ME-SIM7o1kxIfPNLUi90zA_InF02APy';
 
 // 2) Picture file names (upload the picture to GitHub with exactly this name)
 const IMG={
