@@ -47,20 +47,20 @@ body.lo{background:#eef4fc}
 @media print{body.pb>*:not(#pb){display:none}body.pb #pb{display:block}
 @page{size:A4;margin:6mm}
 body.pb{background:#fff}
-.bill{background:#fff;position:relative;height:118mm;border:2.5px double #0a1f44;outline:1px solid #c9a227;outline-offset:-5px;padding:4mm 8mm;color:#0a1f44;overflow:hidden;font-family:Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+.bill{background:#fff;position:relative;height:auto;border:2.5px double #0a1f44;outline:1px solid #c9a227;outline-offset:-5px;padding:3mm 8mm;color:#0a1f44;overflow:hidden;font-family:Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
 .bh{display:flex;gap:10px;align-items:center;border-bottom:2px solid #c9a227;padding-bottom:4px}
-.bh img{width:17mm;height:17mm;border-radius:50%}
+.bh img{width:15mm;height:15mm;border-radius:50%}
 .bn{font:700 15px Georgia,serif}
 .bs{font:9.5px system-ui,sans-serif;color:#333;line-height:1.3}
 .bt{text-align:center;font:700 13px Georgia,serif;letter-spacing:2px;margin:4px 0 2px}
 .bt span{display:block;font:10px system-ui,sans-serif;letter-spacing:0;color:#8a6d00}
 .bm{display:flex;justify-content:space-between;font:11px system-ui,sans-serif;margin:2px 0}
-.btb{width:100%;border-collapse:collapse;font:12px system-ui,sans-serif}
-.btb td{border:1px solid #b8a45a;padding:3px 7px}
-.btb td:first-child{width:46%;font-weight:600;background:#faf3d8}
-.ba{margin-top:5px;padding:4px 8px;border:1.5px solid #c9a227;font:700 13px system-ui,sans-serif;text-align:center}
+.btb{width:100%;border-collapse:collapse;font:11.5px system-ui,sans-serif}
+.btb td{border:1px solid #b8a45a;padding:3px 6px}
+.btb td:nth-child(odd){width:22%;font-weight:600;background:#faf3d8}
+.ba{margin-top:4px;padding:3px 8px;border:1.5px solid #c9a227;font:700 13px system-ui,sans-serif;text-align:center}
 .ba small{display:block;font:italic 10px system-ui,sans-serif;font-weight:400}
-.bf{display:flex;justify-content:space-between;margin-top:7mm;font:10px system-ui,sans-serif}
+.bf{display:flex;justify-content:space-between;margin-top:8mm;font:10px system-ui,sans-serif}
 .bf span{border-top:1px solid #333;padding-top:2px;min-width:40mm;text-align:center}
 .cut{border-top:1.5px dashed #888;margin:2mm 0}
 .rs,.rs table{font-size:10px}.rs td,.rs th{padding:3px}}
@@ -80,7 +80,7 @@ body.pb{background:#fff}
    project or replace pictures. Keep the quotes. */
 
 // 1) Supabase: Project Settings > Data API (URL) and API Keys (publishable key)
-const SB_URL='https://wovpfkqxpqwfyeqqyqoe.supabase.co',SB_KEY='sb_publishable_ME-SIM7o1kxIfPNLUi90zA_InF02APy';
+const SB_URL='https://wovpfkqxpqwfyeqqyqoe.supabase.co',SB_KEY='PASTE_PUBLISHABLE_KEY_HERE';
 
 // 2) Picture file names (upload the picture to GitHub with exactly this name)
 const IMG={
@@ -100,10 +100,10 @@ const T=(h,r)=>'<div class="t"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+
 const Q=async p=>{const r=await p;if(r.error){alert(r.error.message);return null}return r.data||[]};
 const today=()=>new Date().toISOString().slice(0,10);
 const SCH="Pransagar Girl's Model Mission (H.S)";
-const loadStu=async()=>{if(!STU.length)STU=await Q(S.from('students').select('id,name,class,roll,monthly_fee').order('name'))||[]};
+const loadStu=async()=>{if(!STU.length)STU=await Q(S.from('students').select('id,name,class,roll,monthly_fee,email').order('name'))||[]};
 const OPT=a=>a.map(x=>`<option value="${E(x.id)} - ${E(x.name)}">`).join('');
 const DL=()=>'<datalist id="dl">'+OPT(STU)+'</datalist><datalist id="dt">'+OPT(TL)+'</datalist>';
-const LI=(id,p,l)=>`<input id="${id}" list="${l}" placeholder="${p}">`;
+const LI=(id,p,l)=>`<input id="${id}" list="${l}" placeholder="${p}" autocomplete="off" autocapitalize="none">`;
 const pk=(a,v)=>{v=v.trim().toLowerCase();if(!v)return;const f=a.find(x=>(x.id+' - '+x.name).toLowerCase()==v||x.id.toLowerCase()==v||x.name.toLowerCase()==v);if(f)return f;const m=a.filter(x=>(x.id+' '+x.name).toLowerCase().includes(v));return m.length==1?m[0]:undefined};
 const tabs={admin:['Home','Students','Teachers','Fees','Result','Routine','Logins'],teacher:['Home','Details','Salary','Attendance','Result','Students'],student:['Home','Details','Guardian','Fees','Result']};
 let me=null,tab='Home',want='',LP='',SL=[],TL=[],STU=[],DUE=[],FS=null,FR=[],RL=[],SD=[],SDM='',RE=0;
@@ -116,7 +116,7 @@ function printBox(h){$('pb').innerHTML=h;document.body.classList.add('pb');windo
    Change school details, receipt design or message sending here. */
 const REG='IV.170300013/26',TRUST='Pransagar Educational Development Foundation',ADDR='Pransagar, Gangarampur, Dakshin Dinajpur, 733140';
 const W=n=>{n=Math.round(+n)||0;if(!n)return'Zero';const o=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];const b=x=>x<20?o[x]:t[x/10|0]+(x%10?' '+o[x%10]:'');const h=x=>(x>99?o[x/100|0]+' Hundred'+(x%100?' ':''):'')+(x%100?b(x%100):'');let r='';[[10000000,'Crore'],[100000,'Lakh'],[1000,'Thousand']].forEach(([d,w])=>{if(n>=d){r+=h(n/d|0)+' '+w+' ';n%=d}});return(r+h(n)).trim()};
-const bill=o=>`<div class="bill"><div class="bh"><img src="${IMG.logo}" alt=""><div><div class="bn">${SCH}</div><div class="bs">P.G.M.M &middot; Estd. 2024 &middot; Reg. No: ${REG}</div><div class="bs">${TRUST}</div><div class="bs">${ADDR}</div></div></div><div class="bt">${o.title}<span>${o.copy} copy</span></div><div class="bm"><span>Receipt No: <b>${o.rcpt}</b></span><span>Date: <b>${o.date}</b></span></div><table class="btb">${o.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><div class="ba">Amount received: Rs ${o.amt}/-<small>Rupees ${W(o.amt)} only</small></div><div class="bf"><span>${o.who}</span><span>Authorised signature</span></div></div>`;
+const bill=o=>`<div class="bill"><div class="bh"><img src="${IMG.logo}" alt=""><div><div class="bn">${SCH}</div><div class="bs">P.G.M.M &middot; Estd. 2024 &middot; Reg. No: ${REG}</div><div class="bs">${TRUST}</div><div class="bs">${ADDR}</div></div></div><div class="bt">${o.title}<span>${o.copy} copy</span></div><div class="bm"><span>Receipt No: <b>${o.rcpt}</b></span><span>Date: <b>${o.date}</b></span></div><table class="btb">${(()=>{let h='';for(let i=0;i<o.rows.length;i+=2){const a=o.rows[i],b=o.rows[i+1];h+=`<tr><td>${a[0]}</td><td${b?'':' colspan="3"'}>${a[1]}</td>${b?`<td>${b[0]}</td><td>${b[1]}</td>`:''}</tr>`}return h})()}</table><div class="ba">Amount received: Rs ${o.amt}/-<small>Rupees ${W(o.amt)} only</small></div><div class="bf"><span>${o.who}</span><span>Authorised signature</span></div></div>`;
 const twin=(o,c1,c2)=>bill({...o,copy:c1})+'<div class="cut"></div>'+bill({...o,copy:c2});
 function sendTo(p,msg,k){p=String(p||'').replace(/\D/g,'');if(p.length==10)p='91'+p;if(!p)return alert('No phone number saved');if(k=='w')window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg),'_blank');else location.href='sms:+'+p+'?&body='+encodeURIComponent(msg)}
 
@@ -280,9 +280,13 @@ async function saveFee(){await Q(S.from('fees').upsert({student_id:FS.id,month:V
 async function pay(i){
  const x=FR[i],a=Number(prompt('Amount received now',x.amount_due-x.received));
  if(!a)return;
- const rec='R'+Date.now().toString().slice(-8),d=today();
+ const mode=(prompt('Payment mode (Cash / UPI / Bank)','Cash')||'Cash').trim()||'Cash';
+ const rec='R'+Date.now().toString().slice(-8),d=today(),t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  if(!await Q(S.from('fees').update({received:+x.received+a,receipt_no:rec,paid_on:d}).eq('id',x.id)))return;
- const o={title:'FEE RECEIPT',rcpt:rec,date:d,amt:a,who:'Received by',rows:[['Student',E(FS.name)+' ('+E(FS.id)+')'],['Class',E(FS.class)],['Month',E(x.month)],['Amount (fee)',x.amount_due],['Payment now',a],['Total payment',+x.received+a],['Due this month',x.amount_due-x.received-a],['Total balance (all months)',FR.reduce((t,y)=>t+y.amount_due-y.received,0)-a]]};
+ const g=(await Q(S.from('guardians').select('*').eq('student_id',FS.id)))?.[0]||{};
+ const prev=FR.reduce((n,y)=>n+y.amount_due-y.received,0);
+ const pend=FR.map((y,j)=>({m:y.month,b:y.amount_due-y.received-(j==i?a:0)})).filter(y=>y.b>0).map(y=>E(y.m)+' ('+y.b+')').join(', ')||'None';
+ const o={title:'FEE RECEIPT',rcpt:rec,date:d+' '+t,amt:a,who:'Received by (school)',rows:[['Student',E(FS.name)+' ('+E(FS.id)+')'],['Class / Roll',E(FS.class)+' / '+E(FS.roll)],['Guardian',E(g.name||'-')],['Guardian phone',E(g.phone||'-')],['Month',E(x.month)],['Amount (fee)',x.amount_due],['Previous balance',prev],['Payment now',a],['Total payment',+x.received+a],['Due this month',x.amount_due-x.received-a],['Total balance',prev-a],['Payment mode',E(mode)],['Guardian address',E(g.address||'-')],['Pending months',pend]]};
  await ledger();printBox(twin(o,'Guardian','School'))}
 async function delFee(i){
  const x=FR[i];
@@ -353,10 +357,10 @@ P.adminLogins=async()=>{
  $('m').innerHTML=DL()+`<h2>Create login</h2><div class="card">Add the student or teacher first. Their login ID is their Student ID or Teacher ID. Assistant admins sign in with an email.</div><select id="lr" onchange="$('le').setAttribute('list',this.value=='teacher'?'dt':'dl')"><option>student</option><option>teacher</option>${me.main?'<option value="admin">admin (assistant admin)</option>':''}</select>`+LI('le','Student / Teacher ID or name (admin: email)','dl')+I('lp','Password (min 6)')+B('Create login','mkLogin()')};
 async function mkLogin(){
  const role=$('lr').value;let e=V('le'),id='';
- if(role!='admin'){const rec=pk(role=='teacher'?TL:STU,e);if(!rec)return alert('Choose the '+role+' from the list (ID or name)');id=rec.id;e=id.toLowerCase()+'@pgmm.school'}
+ if(role!='admin'){const list=role=='teacher'?TL:STU;const rec=pk(list,e)||(e.includes('@')?list.find(x=>(x.email||'').toLowerCase()==e.toLowerCase()):null);if(!rec)return alert('Not found. Type the '+role+' ID (for example PGMM0001) or the name and pick it from the list. Add the '+role+' in the '+(role=='teacher'?'Teachers':'Students')+' tab first.');id=rec.id;e=id.toLowerCase()+'@pgmm.school'}
  const r=await S.rpc('create_login',{p_email:e,p_password:V('lp'),p_role:role});
  if(r.error)return alert('Error: '+r.error.message);
- alert('Login created. '+(id?'Login ID: '+id:'Email: '+e));$('le').value=$('lp').value=''}
+ alert('Login created. '+(id?'Login ID: '+id+' (sign in with this ID and the password)':'Email: '+e));$('le').value=$('lp').value=''}
 
 /* ================= PLUGINS: add new features as separate files =================
    To add a feature (for example online teacher attendance), create a file named
