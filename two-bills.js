@@ -1,3 +1,4 @@
+alert('two-bills loaded');
 function printReceipt(r) {
   const bill = (copy) => `
     <div class="bill">
