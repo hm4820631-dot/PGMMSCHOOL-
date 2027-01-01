@@ -30,7 +30,11 @@ async function resetForm(){
 async function doReset(){
  if(V('np').length<6)return alert('Password must be at least 6 characters');
  if(!confirm('Change the password for this user?'))return;
- const r=await S.rpc('reset_password',{p_email:$('pu').value,p_password:V('np')});
+ let email=$('pu').value;
+ let r=await S.rpc('reset_password',{p_email:email,p_password:V('np')});
+ if(r.error&&r.error.message.includes('No login exists')&&email.endsWith('@pgmm.school')){
+  email=email.replace('@pgmm.school','@gmail.com');
+  r=await S.rpc('reset_password',{p_email:email,p_password:V('np')});
+ }
  if(r.error)return alert(r.error.message);
- alert('Password changed');$('np').value=''}
-addFeature({title:'Reset Password',roles:['admin'],render:resetForm});
+ alert('Password changed. Login email: '+email);$('np').value=''}
