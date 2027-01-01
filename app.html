@@ -102,7 +102,7 @@ const T=(h,r)=>'<div class="t"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+
 const Q=async p=>{const r=await p;if(r.error){alert(r.error.message);return null}return r.data||[]};
 const today=()=>new Date().toISOString().slice(0,10);
 const SCH="Pransagar Girl's Model Mission (H.S)";
-const loadStu=async()=>{if(!STU.length)STU=await Q(S.from('students').select('id,name,class,roll,monthly_fee,email').order('name'))||[]};
+const loadStu=async()=>{if(!STU.length)STU=await Q(me.role=='teacher'?S.rpc('teacher_students'):S.from('students').select('id,name,class,roll,monthly_fee,email').order('name'))||[]};
 const OPT=a=>a.map(x=>`<option value="${E(x.id)} - ${E(x.name)}">`).join('');
 const DL=()=>'<datalist id="dl">'+OPT(STU)+'</datalist><datalist id="dt">'+OPT(TL)+'</datalist>';
 const LI=(id,p,l)=>`<input id="${id}" list="${l}" placeholder="${p}" autocomplete="off" autocapitalize="none">`;
