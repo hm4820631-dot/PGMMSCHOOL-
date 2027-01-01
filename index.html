@@ -23,6 +23,9 @@ h2{border-bottom:3px solid var(--g);display:inline-block;margin:0 0 14px}
 iframe{width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
 .btn{display:inline-block;background:var(--g);color:var(--n);padding:12px 28px;border-radius:8px;font-weight:700;text-decoration:none}
 footer{background:var(--n);color:var(--w);text-align:center;padding:24px 16px}footer a{color:var(--g)}
+a.box{color:inherit;text-decoration:none;font-weight:600}
+video{width:100%;border-radius:10px}.grid.big{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.big img{height:auto}
+[hidden]{display:none!important}
 </style></head><body>
 <nav><a href="#about">About</a><a href="#notice">Notices</a><a href="#notes">Notes</a><a href="#photos">Photos</a><a href="#videos">Videos</a><a href="#contact">Contact</a><a class="in" href="app.html">Login</a></nav>
 
@@ -35,12 +38,14 @@ footer{background:var(--n);color:var(--w);text-align:center;padding:24px 16px}fo
 
 <section id="about"><h2>Our School</h2>
 <p>A school for girls in Pransagar, offering education up to Class 12.</p>
-<div class="grid"><div class="box">📚 Education</div><div class="box">👩‍🏫 Teachers</div><div class="box">🍛 Food</div><div class="box">💧 Purified water</div><div class="box">📹 CCTV security</div><div class="box">🏃 Physical education</div><div class="box">🎨 Art</div></div></section>
+<div class="grid"><a class="box" href="#education">📚 Education ›</a><a class="box" href="#teachers">👩‍🏫 Teachers ›</a><a class="box" href="#food">🍛 Food menu ›</a><a class="box" href="#water">💧 Purified water ›</a><a class="box" href="#cctv">📹 CCTV security ›</a><a class="box" href="#sports">🏃 Physical education &amp; karate ›</a><a class="box" href="#art">🎨 Art &amp; prizes ›</a></div></section>
 
 <section id="notice"><h2>Notices</h2><div id="nl"></div></section>
 <section id="notes"><h2>Study notes</h2><div id="tl"></div></section>
 <section id="photos"><h2>Photos</h2><div class="grid" id="pl"></div></section>
 <section id="videos"><h2>Videos</h2><div id="vl"></div></section>
+
+<section id="detail" hidden><p><a class="btn" href="#about">‹ Back</a></p><h2 id="dh"></h2><div class="grid big" id="dg"></div></section>
 
 <footer id="contact">
 <p>Pransagar-Fulbari Road, Pransagar, Gangarampur, Dakshin Dinajpur</p>
@@ -59,5 +64,26 @@ put('nl',NOTICES,x=>`<div class="box">${x}</div><br>`);
 put('tl',NOTES,x=>`<p><a href="${x[1]}" target="_blank">📄 ${x[0]}</a></p>`);
 put('pl',PHOTOS,x=>`<img src="${x}" alt="School photo" loading="lazy">`);
 put('vl',VIDEOS,x=>`<iframe src="https://www.youtube.com/embed/${x}" allowfullscreen title="School video"></iframe>`);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const NAMES={education:'Education',teachers:'Teachers',food:'Food menu',water:'Purified water',cctv:'CCTV security',sports:'Physical education & karate',art:'Art & prizes'};
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let db;
+async function client(){ // URL and key are read from app.html
+ if(db)return db;
+ const t=await(await fetch('app.html')).text(),g=n=>t.match(new RegExp(n+"\\s*=\\s*['\"]([^'\"]+)"))[1];
+ return db=supabase.createClient(g('SB_URL'),g('SB_KEY'),{auth:{persistSession:false}})}
+async function route(){
+ const k=location.hash.slice(1),on=k in NAMES,d=document.getElementById('detail'),g=document.getElementById('dg');
+ document.querySelectorAll('header,section').forEach(e=>e.hidden=(e===d)!==on);
+ if(!on){if(k)document.getElementById(k)?.scrollIntoView();return}
+ scrollTo(0,0);document.getElementById('dh').textContent=NAMES[k];g.textContent='Loading...';
+ try{const r=await(await client()).from('gallery').select('*').eq('section',k).order('id',{ascending:false});
+  if(r.error)throw r.error;
+  if(location.hash.slice(1)!==k)return;
+  g.innerHTML=r.data.map(x=>`<div class="box">${x.kind=='youtube'?`<iframe src="https://www.youtube.com/embed/${esc(x.url)}" allowfullscreen></iframe>`:x.kind=='video'?`<video src="${esc(x.url)}" controls playsinline></video>`:`<img src="${esc(x.url)}" alt="">`}<b>${esc(x.title)}</b><br>${esc(x.details)}</div>`).join('')||'<p>Coming soon.</p>'
+ }catch(e){g.textContent='Could not load. Please try again later.'}}
+addEventListener('hashchange',route);route();
 </script>
 </body></html>
